@@ -80,7 +80,7 @@ static void lab_work_handler(struct work_struct *work)
 		pr_info("tsulab: work %u: stage %u/%u\n",
 			item->id, stage, item->stages);
 
-		msleep(item->stage_ms);	/* сон, а не активное ожидание */
+		msleep(item->stage_ms);
 
 		mutex_lock(&lab_lock);
 		item->completed = stage;
