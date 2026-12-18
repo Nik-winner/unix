@@ -86,7 +86,3 @@ static void __exit tsulab_exit(void)
 
 module_init(tsulab_init);
 module_exit(tsulab_exit);
-
-MODULE_LICENSE("GPL");
-MODULE_AUTHOR("TSU IPMKN student");
-MODULE_DESCRIPTION("OS lab: /proc/tsulab with seconds until the session (Jan 9)");
