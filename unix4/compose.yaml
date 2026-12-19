@@ -1,0 +1,17 @@
+services:
+  broker:
+    image: redis:7-alpine
+  manager:
+    build: .
+    command: ["manager"]
+    environment:
+      REDIS_HOST: broker
+    ports:
+      - "8000:8000"
+    depends_on: [broker]
+  worker:
+    build: .
+    command: ["worker"]
+    environment:
+      REDIS_HOST: broker
+    depends_on: [broker]
