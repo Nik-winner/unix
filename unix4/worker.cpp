@@ -69,7 +69,7 @@ int main() {
         double dt = std::chrono::duration<double>(
             std::chrono::steady_clock::now() - t0).count();
 
-        r.cmd({"LREM", proc, "1", raw});             // задача выполнена
+        r.cmd({"LREM", proc, "1", raw});
         r.cmd({"INCR", "stats:" + NAME});
         char js[1024];
         snprintf(js, sizeof js,
@@ -81,7 +81,7 @@ int main() {
         printf("[%s] задача %s выполнена за %.3f с\n", NAME.c_str(), id.c_str(), dt);
         fflush(stdout);
     }
-    r.cmd({"SREM", "workers", NAME});   // уведомили брокер о недоступности
+    r.cmd({"SREM", "workers", NAME});
     printf("[%s] штатное завершение\n", NAME.c_str());
     return 0;
 }
